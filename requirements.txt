@@ -1,0 +1,16 @@
+# --- واجهة المستخدم (UI) ---
+PyQt6>=6.5.0
+
+# --- معالجة الصور والفيديو (Computer Vision) ---
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# --- الذكاء الاصطناعي (AI & Face Recognition) ---
+# بناءً على طريقة كتابة الكود الخاص بك (app.get(frame) و face.embedding)
+# من المرجح جداً أنك تستخدم مكتبة insightface
+insightface>=0.7.3
+onnxruntime>=1.15.0  # استخدم onnxruntime-gpu بدلاً منها إذا كنت تستخدم كارت شاشة Nvidia
+
+# --- التخزين السحابي (Google Sheets) ---
+gspread>=5.10.0
+google-auth>=2.22.0

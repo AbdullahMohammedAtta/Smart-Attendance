@@ -1,6 +1,6 @@
 {
-    "ENTRY_IN": "rtsp://Abdullah3:12345678@192.168.1.9:554/stream1",
-    "ENTRY_OUT": "rtsp://Abdullah4:12345678@192.168.1.17:554/stream1",
-    "EXIT_IN": "rtsp://Abdullah:12345678@192.168.1.16:554/stream1",
-    "EXIT_OUT": "rtsp://Abdullah2:12345678@192.168.1.15:554/stream1"
+    "ENTRY_IN": "rtsp://Abdullah3:12345678@192.168.1.20:554/stream1",
+    "ENTRY_OUT": "rtsp://Abdullah4:12345678@192.168.1.21:554/stream1",
+    "EXIT_IN": "rtsp://Abdullah:12345678@192.168.1.18:554/stream1",
+    "EXIT_OUT": "rtsp://Abdullah2:12345678@192.168.1.19:554/stream1"
 }
