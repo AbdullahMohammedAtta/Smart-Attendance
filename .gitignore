@@ -1,0 +1,9 @@
+# Local camera config. Keep your real camera addresses and passwords here,
+# and do not commit this file.
+cameras.json
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
