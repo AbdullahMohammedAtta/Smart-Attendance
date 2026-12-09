@@ -1,6 +1,6 @@
 {
-    "ENTRY_IN": "rtsp://Abdullah3:12345678@192.168.1.27:554/stream1",
-    "ENTRY_OUT": "rtsp://Abdullah4:12345678@192.168.1.24:554/stream1",
-    "EXIT_IN": "rtsp://Abdullah:12345678@192.168.1.26:554/stream1",
-    "EXIT_OUT": "rtsp://Abdullah2:12345678@192.168.1.25:554/stream1"
+  "ENTRY_IN": "rtsp://USERNAME:PASSWORD@CAMERA_IP:554/stream1",
+  "ENTRY_OUT": "rtsp://USERNAME:PASSWORD@CAMERA_IP:554/stream1",
+  "EXIT_IN": "rtsp://USERNAME:PASSWORD@CAMERA_IP:554/stream1",
+  "EXIT_OUT": "rtsp://USERNAME:PASSWORD@CAMERA_IP:554/stream1"
 }
