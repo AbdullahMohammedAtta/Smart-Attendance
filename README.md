@@ -1,147 +1,70 @@
-# 🧠 Real-Time Face Recognition System (RTSP + InsightFace)
+# Smart Attendance
 
-A real-time face recognition system using **OpenCV**, **InsightFace**, and **multi-threading**, designed to work with **RTSP IP cameras** and a local face database.
+Face-recognition attendance for IP cameras: it watches the entrances, recognises people,
+and logs entry and exit times to Excel and Google Sheets.
 
----
+**Demo video:** ADD YOUR DEMO VIDEO LINK HERE
 
-# 🚀 Features
+**Screenshots:** ADD YOUR SCREENSHOTS HERE (for example `docs/screens/dashboard.png`)
 
-- 🎥 Live RTSP IP camera streaming
-- 🧠 Face detection + recognition (InsightFace buffalo_l)
-- ⚡ Multi-threaded pipeline (camera / AI / display)
-- 🔁 Auto camera reconnect on failure
-- 📦 Face embeddings database from local images
-- 📊 Cosine similarity matching
-- 🖥️ Real-time bounding boxes + confidence score
-- 🎛️ Zoom in/out controls (+ / - keys)
-- 🔧 Low-latency optimized frame handling
+## Features
 
----
+- Four RTSP cameras in one window: ENTRY_IN, ENTRY_OUT, EXIT_IN, EXIT_OUT
+- Face detection and recognition with InsightFace (`buffalo_l`) and cosine similarity matching
+- Known-faces database built from `data/known_faces/<name>/`, several photos per person,
+  averaged into one embedding
+- Entry and exit state per person, with a cooldown so one pass is not counted twice
+- Motion check, so empty frames skip the AI step
+- Attendance log written to a local Excel file and synced to a Google Sheet
+- Job title per person, read from `data/known_faces/<name>/info.json`
+- Automatic camera reconnect when a stream drops
+- Desktop UI in PyQt6 with a live preview and a camera editor
 
-# 🏗️ Project Structure
-project/
-│
-├── main.py
-├── known_faces/
-│ ├── person1/
-│ │ ├── img1.jpg
-│ │ ├── img2.jpg
-│ │
-│ ├── person2/
-│ ├── img1.jpg
-│
-└── README.md
+## Tech stack
 
----
+Python 3.11, PyQt6, OpenCV, InsightFace with onnxruntime (GPU or CPU), NumPy,
+openpyxl, gspread, threading with a frame queue.
 
-# 📦 Installation
+Thresholds and timings live in `core/config.py`: similarity threshold, cooldown,
+AI interval, motion threshold.
 
-## 1. Create virtual environment (recommended)
+## How to run
 
 ```bash
 python -m venv venv
-venv\Scripts\activate   # Windows
+venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-2. Install dependencies
-Basic version:
-pip install opencv-python numpy insightface onnxruntime pandas openpyxl
-GPU version (recommended if you have NVIDIA GPU):
-pip install onnxruntime-gpu
-⚙️ Configuration
-📷 RTSP Camera Setup
+1. Copy `cameras.example.json` to `cameras.json` and put your own camera URLs in it.
+   The four keys are the camera names: ENTRY_IN, ENTRY_OUT, EXIT_IN, EXIT_OUT.
+   `cameras.json` is git-ignored, so your own camera addresses and passwords stay on
+   your machine and are never committed.
+2. Add one folder per person in `data/known_faces/`, with a few clear photos each.
+   You can add an `info.json` with the job title.
+3. For Google Sheets, add the service account credentials the code expects.
+4. Start the app:
 
-Edit this line in main.py:
+```bash
+python main.py
+```
 
-rtsp_url = "rtsp://username:password@192.168.1.9:554/stream1"
-📁 Known Faces Dataset
+A GPU is recommended. On CPU, lower the AI frequency in `core/config.py`.
 
-Structure your dataset like this:
+## Cameras and credentials
 
-known_faces/
-   ├── Ahmed/
-   │     ├── 1.jpg
-   │     ├── 2.jpg
-   │
-   ├── Mohamed/
-   │     ├── 1.jpg
-   │
-   ├── Sara/
-         ├── 1.jpg
+The app reads the camera list from `cameras.json` in the project root. That file is not
+in the repo: `cameras.example.json` shows the format, and you point the app at your own
+cameras. Keep the real file local, and do not commit it.
 
-👉 Folder name = Person name in recognition
+## Project structure
 
-▶️ How It Works
-1. Model Loading
-Uses InsightFace buffalo_l
-Generates 512-d face embeddings
-2. Database Creation
-Reads images from known_faces
-Extracts embeddings
-Averages them per person
-3. Real-Time Pipeline
-Camera Thread → Frame Queue → AI Thread → Display Thread
-4. Face Recognition Logic
-
-Uses cosine similarity:
-
-similarity = dot(a, b) / (||a|| * ||b||)
-Threshold:
-if score > 0.4:
-    face is recognized
-🧵 System Architecture
-RTSP Camera
-    ↓
-Camera Thread
-    ↓
-Frame Queue (buffer size = 3)
-    ↓
-AI Thread (runs every 1 second)
-    ↓
-Recognition + Drawing
-    ↓
-Display Window
-🎮 Controls
-Key	Action
-ESC	Exit program
-+	Zoom in
--	Zoom out
-⚡ Performance Optimization
-Uses threading for smooth FPS
-Frame queue prevents lag
-AI runs every 1 second (balanced accuracy + speed)
-OpenCV buffer minimized
-FFmpeg tuned for low latency:
-os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = (
-    "rtsp_transport;tcp|"
-    "fflags;nobuffer|"
-    "flags;low_delay|"
-    "max_delay;500000"
-)
-🧠 Matching Algorithm
-Face embeddings extracted using InsightFace
-Compared using cosine similarity
-Best match selected per face
-📊 Possible Improvements
-🔥 Attendance System
-Save recognized person + time
-Export to Excel / SQLite
-📸 Snapshot Logging
-Save image when face is detected
-🌐 API Integration
-Flask/FastAPI for remote access
-📱 Mobile Dashboard
-Live attendance view
-🔔 Notifications
-Telegram / WhatsApp alerts
-⚠️ Notes
-First run downloads InsightFace model (~300MB)
-Good lighting improves accuracy
-Stable RTSP stream improves performance
-GPU recommended for real-time speed
-👨‍💻 Author
-
-Built for:
-
-Smart attendance systems
-Real-time AI surveillance
-Face recognition research projects
+```
+main.py          startup: model, face database, services, UI
+ai/              model loading, embeddings, recognition
+core/            camera capture, config, motion, tracker
+services/        attendance logic, Excel and Google Sheets storage
+data_manager/    face and Excel helpers
+ui/              PyQt6 window and camera editor
+data/known_faces one folder per person
+```
